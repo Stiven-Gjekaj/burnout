@@ -38,7 +38,7 @@ cat <<EOF
     "version": "${VERSION}",
     "description": "Writes a bootable USB drive, in a window",
     "homepage": "https://github.com/Stiven-Gjekaj/burnout",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "depends": "stiven-gjekaj/burnout",
     "notes": "Burnout asks Windows for the privilege through UAC when it writes.",
     "architecture": {

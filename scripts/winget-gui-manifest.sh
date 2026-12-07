@@ -81,7 +81,7 @@ Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: Burnout GUI
 PackageUrl: https://github.com/Stiven-Gjekaj/burnout
-License: MIT
+License: GPL-3.0-or-later
 LicenseUrl: https://github.com/Stiven-Gjekaj/burnout/blob/main/LICENSE
 ShortDescription: Writes a bootable USB drive, in a window
 Description: The program with windows of Burnout. It lists the drives, shows what it will erase, and asks for the answer before it writes. It starts burnout through UAC to write, and it checks what it wrote.

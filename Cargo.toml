@@ -13,7 +13,7 @@ resolver = "2"
 version = "3.4.1"
 edition = "2021"
 rust-version = "1.77"
-license = "MIT"
+license = "GPL-3.0-or-later"
 repository = "https://github.com/Stiven-Gjekaj/burnout"
 authors = ["Stiven Gjekaj <stivenagostingjekaj@gmail.com>"]
 

@@ -43,7 +43,7 @@ cat <<EOF
 class BurnoutGui < Formula
   desc "Writes a bootable USB drive, in a window"
   homepage "https://github.com/Stiven-Gjekaj/burnout"
-  license "MIT"
+  license "GPL-3.0-or-later"
 
   # The program starts burnout to write, and refuses a burnout of another
   # version. The two formulas of one tap change together.

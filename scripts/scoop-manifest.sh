@@ -43,7 +43,7 @@ cat <<EOF
     "version": "${VERSION}",
     "description": "Writes a bootable USB drive from an ISO or a disk image",
     "homepage": "https://github.com/Stiven-Gjekaj/burnout",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "notes": "Burnout writes a drive only from a shell that runs as Administrator.",
     "architecture": {
         "64bit": {

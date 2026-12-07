@@ -79,7 +79,7 @@ Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: Burnout
 PackageUrl: https://github.com/Stiven-Gjekaj/burnout
-License: MIT
+License: GPL-3.0-or-later
 LicenseUrl: https://github.com/Stiven-Gjekaj/burnout/blob/main/LICENSE
 ShortDescription: Writes a bootable USB drive from an ISO or a disk image
 Description: Burnout writes a Linux ISO byte for byte, and lays out a Windows ISO on FAT32 and exFAT. It checks what it wrote, and it refuses the disk that the system starts from. It writes a drive only from a shell that runs as Administrator.
