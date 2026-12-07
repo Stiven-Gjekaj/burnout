@@ -10,7 +10,7 @@ _Two commands. The same two on Windows, on macOS, and on Linux._
 ![Windows](https://img.shields.io/badge/windows-f97316?style=for-the-badge&logo=windows&logoColor=0c0706)
 ![macOS](https://img.shields.io/badge/macos-fbbf24?style=for-the-badge&logo=apple&logoColor=0c0706)
 ![Linux](https://img.shields.io/badge/linux-facc15?style=for-the-badge&logo=linux&logoColor=0c0706)
-[![MIT licence](https://img.shields.io/badge/mit_licence-fde68a?style=for-the-badge&logoColor=0c0706)](LICENSE)
+[![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-fde68a?style=for-the-badge&logoColor=0c0706)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/burnout?style=for-the-badge&label=release&labelColor=fef3c7&color=fef3c7)](https://github.com/Stiven-Gjekaj/burnout/releases/latest)
 
 <p align="center">
@@ -279,7 +279,7 @@ record the reason for each.
 - **exFAT, and not NTFS.** macOS mounts NTFS read only, so an NTFS partition
   would give a Windows path that works on two hosts out of three.
 - **No file is ever split.** exFAT has no 4 GiB limit, so the install image
-  goes on whole. Burnout writes no WIM file, which is also why it stays MIT and
+  goes on whole. Burnout writes no WIM file, which is also why it
   needs no wimlib.
 - **MBR, and not GPT.** Burnout writes the table itself, so the spare EFI
   partition that `diskutil` adds on macOS never appears. It also lets a BIOS
@@ -672,11 +672,12 @@ letters itself. The milestones record what to do about that.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE) and [TERMS.md](TERMS.md).
+GPL-3.0-or-later. Each copy and fork must keep this licence and publish its source. See [LICENSE](LICENSE) and [TERMS.md](TERMS.md).
 
 The LZMS decompressor in `burnout-wim` is a port of the one of
 [wimlib](https://wimlib.net), which Eric Biggers wrote. wimlib is LGPL, and
-Eric Biggers allowed the port under the MIT licence.
+Eric Biggers allowed the port under the MIT licence, and that module keeps
+the MIT licence inside the GPL project.
 
 `burnout-gui` uses [Slint](https://slint.dev) under the Slint Royalty-free
 Desktop, Mobile, and Web Applications License. **Help > About** shows the
