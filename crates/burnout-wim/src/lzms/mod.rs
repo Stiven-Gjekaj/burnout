@@ -7,7 +7,8 @@
 //! wimlib (`lzms_decompress.c` and parts of `lzms_common.c`), which Eric
 //! Biggers wrote. wimlib gives that code under the LGPL. On 2026-11-13 Eric
 //! Biggers gave his permission to use this port under the MIT licence, which
-//! is the licence of Burnout. The test encoder in `test_encoder.rs` ports
+//! was the licence of Burnout then. This module keeps the MIT licence. The
+//! rest of Burnout is under GPL-3.0-or-later. The test encoder in `test_encoder.rs` ports
 //! parts of `lzms_compress.c` under the same permission, and it is built for
 //! the tests only.
 //!

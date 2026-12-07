@@ -6,8 +6,8 @@
 //! the XML that lists the editions. The XML is not compressed, so no
 //! decompressor is needed for it.
 //!
-//! wimlib is LGPL or GPL, so the reader here is new code, to keep Burnout
-//! under the MIT licence. The one exception is the LZMS decompressor in
+//! wimlib is LGPL or GPL, so the reader here is new code, written for
+//! Burnout. The one exception is the LZMS decompressor in
 //! `lzms`, a port of the one of wimlib that its author allowed under the MIT
 //! licence; that module says more. Microsoft documents the format in
 //! "Windows Imaging File Format (WIM)".
