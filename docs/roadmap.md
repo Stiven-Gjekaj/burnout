@@ -1404,6 +1404,17 @@ Done, in `crates/burnout-layout/src/ntfs/`, measured on 2026-11-11:
    specialize pass stopped with "Failed to get system partition", also with
    partition type 0xEF, so a drive of Windows To Go for UEFI takes a GPT.
 
+10. **The descriptor of the root directory.** Up to 3.4.1 the root of the
+   volume had descriptor 257, the one of `$Secure`. It lets SYSTEM and the
+   administrators read and write, and it gives nothing to a user. The first
+   entry of the tree of the image is the root, and its descriptor was not
+   used. Now the root takes that descriptor. An image that gives none gets
+   the one of a system drive, as Microsoft gives it in KB 970789. A test
+   builds a WIM file with a descriptor for each entry, writes a drive, and
+   reads each descriptor back from the bytes of the volume. The desktop of a
+   user on such a drive is still to be measured: each start in a VM stopped
+   at the first-run setup, which runs as SYSTEM.
+
 Next: P12. Burnout writes the EFI partition, the boot files and the BCD
 store itself, in the place of `bcdboot`, and the store that `bcdboot`
 wrote is the reference.
