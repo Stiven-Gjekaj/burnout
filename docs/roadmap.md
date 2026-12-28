@@ -1411,9 +1411,15 @@ Done, in `crates/burnout-layout/src/ntfs/`, measured on 2026-11-11:
    used. Now the root takes that descriptor. An image that gives none gets
    the one of a system drive, as Microsoft gives it in KB 970789. A test
    builds a WIM file with a descriptor for each entry, writes a drive, and
-   reads each descriptor back from the bytes of the volume. The desktop of a
-   user on such a drive is still to be measured: each start in a VM stopped
-   at the first-run setup, which runs as SYSTEM.
+   reads each descriptor back from the bytes of the volume.
+
+   Measured on 2026-12-28 in a VM, with Windows 10 22H2 Pro on a drive that
+   the old writer made, and with the filtered token that a desktop has: a
+   user could not open `C:\`, and `services.msc`, `regedit` and `cmd` as
+   administrator failed with error 1203 (0x800704B3). With only the
+   descriptor of the root changed, `services.msc` started and Windows showed
+   its prompt for an administrator. The earlier tests stopped at the
+   first-run setup, which has an administrator token, and did not see this.
 
 Next: P12. Burnout writes the EFI partition, the boot files and the BCD
 store itself, in the place of `bcdboot`, and the store that `bcdboot`
