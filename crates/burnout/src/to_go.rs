@@ -312,7 +312,8 @@ pub fn plan<R: Read + Seek>(
             label: "WINDOWS".into(),
             serial: u64::from_le_bytes(seed_serial[..8].try_into().expect("8 bytes")),
             time: TIME,
-            root_security: None,
+            // The first entry is the root itself, which is not in the list.
+            root_security: tree.entries[0].security_id.map(|s| s as usize),
         },
         &list,
         &tree.security,
@@ -1177,6 +1178,246 @@ mod tests {
         )
         .unwrap_err();
         assert!(matches!(e, Error::NeedsLargerDrive { .. }), "{e}");
+    }
+
+    /// A self-relative descriptor of its own for each `n`: SYSTEM is the
+    /// owner, and the DACL allows `n` to Everyone.
+    fn descriptor(n: u32) -> Vec<u8> {
+        let mut d = vec![1u8, 0, 0x04, 0x80];
+        for at in [48u32, 0, 0, 20] {
+            d.extend_from_slice(&at.to_le_bytes());
+        }
+        d.extend_from_slice(&[2, 0, 28, 0, 1, 0, 0, 0]);
+        d.extend_from_slice(&[0, 0, 20, 0]);
+        d.extend_from_slice(&n.to_le_bytes());
+        d.extend_from_slice(&[1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
+        d.extend_from_slice(&[1, 1, 0, 0, 0, 0, 0, 5, 18, 0, 0, 0]);
+        d
+    }
+
+    /// One entry of a tree: its name, its bytes or `None` for a directory,
+    /// the index of its descriptor, and the entries inside it.
+    struct Node(&'static str, Option<&'static [u8]>, i32, Vec<Node>);
+
+    fn sha1(bytes: &[u8]) -> Digest {
+        let mut sha = Sha1::new();
+        sha.update(bytes);
+        sha.finish()
+    }
+
+    /// Put the entries of `list` at the end of `m`, and then the entries
+    /// inside each of them. The streams go into `streams`.
+    fn put_entries(m: &mut Vec<u8>, list: &[Node], streams: &mut Vec<Vec<u8>>) {
+        let mut starts = Vec::new();
+        for Node(name, bytes, security, _) in list {
+            let name: Vec<u8> = name.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
+            let mut e = vec![0u8; 0x66];
+            let attributes: u32 = if bytes.is_some() { 0x20 } else { 0x10 };
+            e[0x08..0x0C].copy_from_slice(&attributes.to_le_bytes());
+            e[0x0C..0x10].copy_from_slice(&security.to_le_bytes());
+            if let Some(b) = bytes {
+                e[0x40..0x54].copy_from_slice(&sha1(b));
+                streams.push(b.to_vec());
+            }
+            e[0x64..0x66].copy_from_slice(&(name.len() as u16).to_le_bytes());
+            if !name.is_empty() {
+                e.extend_from_slice(&name);
+                e.extend_from_slice(&[0, 0]);
+            }
+            let length = e.len() as u64;
+            e[..8].copy_from_slice(&length.to_le_bytes());
+            e.resize(e.len().div_ceil(8) * 8, 0);
+            starts.push(m.len());
+            m.extend_from_slice(&e);
+        }
+        m.extend_from_slice(&[0; 8]);
+        for (Node(_, _, _, inside), start) in list.iter().zip(starts) {
+            if !inside.is_empty() {
+                let at = m.len() as u64;
+                m[start + 0x10..start + 0x18].copy_from_slice(&at.to_le_bytes());
+                put_entries(m, inside, streams);
+            }
+        }
+    }
+
+    /// A WIM file with no compression, with this root and `descriptors`.
+    fn wim_of(root: Node, descriptors: &[Vec<u8>]) -> Vec<u8> {
+        let mut meta = vec![0u8; 8];
+        for d in descriptors {
+            meta.extend_from_slice(&(d.len() as u64).to_le_bytes());
+        }
+        meta.extend(descriptors.iter().flatten());
+        meta.resize(meta.len().div_ceil(8) * 8, 0);
+        let total = meta.len() as u32;
+        meta[..4].copy_from_slice(&total.to_le_bytes());
+        meta[4..8].copy_from_slice(&(descriptors.len() as u32).to_le_bytes());
+        let mut streams = Vec::new();
+        put_entries(&mut meta, &[root], &mut streams);
+
+        // The place and the size of a resource, with its flags.
+        let place = |at: usize, bytes: usize, flags: u8| {
+            let mut r = (bytes as u64).to_le_bytes().to_vec();
+            r[7] = flags;
+            r.extend_from_slice(&(at as u64).to_le_bytes());
+            r.extend_from_slice(&(bytes as u64).to_le_bytes());
+            r
+        };
+        let mut w = vec![0u8; 208];
+        let mut table = Vec::new();
+        for (bytes, flags) in streams.iter().map(|s| (s, 0)).chain([(&meta, 2)]) {
+            table.extend_from_slice(&place(w.len(), bytes.len(), flags));
+            table.extend_from_slice(&1u16.to_le_bytes());
+            table.extend_from_slice(&1u32.to_le_bytes());
+            table.extend_from_slice(&sha1(bytes));
+            w.extend_from_slice(bytes);
+        }
+        let table_at = place(w.len(), table.len(), 2);
+        w.extend_from_slice(&table);
+        let xml: Vec<u8> = "\u{feff}<WIM><IMAGE INDEX=\"1\"><NAME>Test</NAME></IMAGE></WIM>"
+            .encode_utf16()
+            .flat_map(|u| u.to_le_bytes())
+            .collect();
+        let xml_at = place(w.len(), xml.len(), 0);
+        w.extend_from_slice(&xml);
+        w[..8].copy_from_slice(b"MSWIM\0\0\0");
+        w[0x08..0x0C].copy_from_slice(&208u32.to_le_bytes());
+        w[0x0C..0x10].copy_from_slice(&0x10d00u32.to_le_bytes());
+        w[0x28..0x2C].copy_from_slice(&[1, 0, 1, 0]);
+        w[0x2C..0x30].copy_from_slice(&1u32.to_le_bytes());
+        w[0x30..0x48].copy_from_slice(&table_at);
+        w[0x48..0x60].copy_from_slice(&xml_at);
+        w
+    }
+
+    /// The names and the descriptors that an NTFS volume holds, read from
+    /// its bytes with no code of the writer.
+    fn descriptors_on(volume: &[u8]) -> HashMap<String, Vec<u8>> {
+        let u16_at = |b: &[u8], at: usize| u16::from_le_bytes([b[at], b[at + 1]]) as usize;
+        let u32_at =
+            |b: &[u8], at: usize| u32::from_le_bytes(b[at..at + 4].try_into().unwrap()) as usize;
+        let u64_at =
+            |b: &[u8], at: usize| u64::from_le_bytes(b[at..at + 8].try_into().unwrap()) as usize;
+        // The one run of an attribute that is not in its record.
+        let run = |a: &[u8]| {
+            let r = &a[u16_at(a, 0x20)..];
+            let (n, m) = ((r[0] & 15) as usize, (r[0] >> 4) as usize);
+            let number = |b: &[u8]| b.iter().rev().fold(0usize, |v, x| v << 8 | *x as usize);
+            assert_eq!(r[1 + n + m], 0, "one run");
+            let at = number(&r[1 + n..1 + n + m]) * 4096;
+            &volume[at..at + u64_at(a, 0x30)]
+        };
+        let attributes = |n: usize, mft: &[u8]| {
+            let mut r = mft[n * 1024..(n + 1) * 1024].to_vec();
+            let mut out: Vec<(usize, Vec<u8>)> = Vec::new();
+            if &r[..4] != b"FILE" {
+                return out;
+            }
+            let usa = u16_at(&r, 4);
+            for i in 1..3 {
+                let kept = [r[usa + 2 * i], r[usa + 2 * i + 1]];
+                r[i * 512 - 2..i * 512].copy_from_slice(&kept);
+            }
+            let mut at = u16_at(&r, 0x14);
+            while u32_at(&r, at) != 0xFFFF_FFFF {
+                let length = u32_at(&r, at + 4);
+                out.push((u32_at(&r, at), r[at..at + length].to_vec()));
+                at += length;
+            }
+            out
+        };
+        let table = u64_at(volume, 0x30) * 4096;
+        let first = attributes(0, &volume[table..table + 1024]);
+        let mft = run(&first.iter().find(|a| a.0 == 0x80).unwrap().1);
+        let secure = attributes(9, mft);
+        let sds = run(&secure.iter().find(|a| a.0 == 0x80).unwrap().1);
+        let mut by_id = HashMap::new();
+        let mut at = 0;
+        while at + 20 <= sds.len() && u32_at(sds, at + 16) != 0 {
+            let length = u32_at(sds, at + 16);
+            by_id.insert(u32_at(sds, at + 4), sds[at + 20..at + length].to_vec());
+            at += length.div_ceil(16) * 16;
+        }
+        let mut out = HashMap::new();
+        for n in 0..mft.len() / 1024 {
+            let all = attributes(n, mft);
+            let value = |kind: usize| {
+                let a = &all.iter().find(|a| a.0 == kind)?.1;
+                Some(a[u16_at(a, 0x14)..].to_vec())
+            };
+            if let (Some(info), Some(name)) = (value(0x10), value(0x30)) {
+                let units: Vec<u16> = name[0x42..0x42 + 2 * name[0x40] as usize]
+                    .chunks_exact(2)
+                    .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                    .collect();
+                let name = String::from_utf16(&units).unwrap();
+                out.insert(name, by_id[&u32_at(&info, 0x34)].clone());
+            }
+        }
+        out
+    }
+
+    /// The descriptors on a drive of an edition whose root has the
+    /// descriptor `root`.
+    fn descriptors_of_drive(test: &str, root: i32) -> HashMap<String, Vec<u8>> {
+        let file = |name, bytes, security| Node(name, Some(bytes), security, Vec::new());
+        let efi = Node("EFI", None, 2, vec![file("bootmgfw.efi", b"manager", 1)]);
+        let windows = Node(
+            "Windows",
+            None,
+            1,
+            vec![
+                Node("Boot", None, 3, vec![efi]),
+                file("regedit.exe", b"regedit", 4),
+            ],
+        );
+        let all: Vec<Vec<u8>> = (0..5).map(|n| descriptor(0x0012_00A9 + n)).collect();
+        let bytes = wim_of(Node("", None, root, vec![windows]), &all);
+        let mut file = std::io::Cursor::new(bytes);
+        let wim = burnout_wim::read_wim(&mut file, "test.wim").unwrap();
+        let bytes = 600 * MIB;
+        let plan = plan(
+            &mut file,
+            "test.wim",
+            &wim,
+            1,
+            bytes,
+            512,
+            "test",
+            Firmware::Uefi,
+        )
+        .unwrap();
+        let (_keep, mut drive) = Drive::new(test, bytes);
+        let written = write(&mut drive, &plan, &mut file, &wim, "test.wim", &mut Silent).unwrap();
+        verify(&mut drive, &plan, &written, &mut Silent).unwrap();
+        let mut volume = vec![0u8; plan.windows_bytes() as usize];
+        drive.seek(SeekFrom::Start(512 * MIB)).unwrap();
+        drive.read_exact(&mut volume).unwrap();
+        descriptors_on(&volume)
+    }
+
+    #[test]
+    fn each_file_and_the_root_get_the_descriptor_that_the_image_gives() {
+        let on = descriptors_of_drive("descriptors", 0);
+        for (name, n) in [
+            ("Windows", 1),
+            ("EFI", 2),
+            ("Boot", 3),
+            ("regedit.exe", 4),
+            ("bootmgfw.efi", 1),
+            (".", 0),
+        ] {
+            assert_eq!(on[name], descriptor(0x0012_00A9 + n), "{name}");
+        }
+    }
+
+    #[test]
+    fn a_root_with_no_descriptor_in_the_image_still_lets_a_user_read_it() {
+        let on = descriptors_of_drive("no-descriptor", -1);
+        // Read and execute for S-1-5-32-545, the users.
+        let users = [
+            0xA9, 0x00, 0x12, 0x00, 1, 2, 0, 0, 0, 0, 0, 5, 32, 0, 0, 0, 0x21, 2, 0, 0,
+        ];
+        assert!(on["."].windows(users.len()).any(|w| w == users));
     }
 
     #[test]
