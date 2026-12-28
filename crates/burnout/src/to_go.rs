@@ -312,6 +312,7 @@ pub fn plan<R: Read + Seek>(
             label: "WINDOWS".into(),
             serial: u64::from_le_bytes(seed_serial[..8].try_into().expect("8 bytes")),
             time: TIME,
+            root_security: None,
         },
         &list,
         &tree.security,

@@ -9,7 +9,7 @@
 use crate::exfat::upcase::UpCase;
 use crate::ntfs::attrdef::{attrdef, ATTRDEF_BYTES};
 use crate::ntfs::boot::{boot_sector, Geometry};
-use crate::ntfs::descriptor::{system_descriptor, READ, READ_WRITE};
+use crate::ntfs::descriptor::{root_descriptor, system_descriptor, READ, READ_WRITE};
 use crate::ntfs::index::{build, Entry, Index, Shape};
 use crate::ntfs::record::{
     kind, reference, Attribute, Record, Value, FLAG_DIRECTORY, FLAG_IN_USE, FLAG_VIEW_INDEX,
@@ -56,6 +56,9 @@ pub struct NtfsOptions {
     pub serial: u64,
     /// The time of each file, in 100 ns units since 1601.
     pub time: u64,
+    /// The descriptor of the root directory, as an index into the
+    /// descriptors of the files, or `None` for the one of a system drive.
+    pub root_security: Option<usize>,
 }
 
 /// A file or a directory to put on a new volume.
@@ -436,6 +439,21 @@ pub fn format(
     writes.push((attrdef_run.lcn.unwrap() * CLUSTER, attrdef()));
     let mut descriptors = vec![system_descriptor(READ), system_descriptor(READ_WRITE)];
     descriptors.extend(new_descriptors.iter().cloned());
+    // A user opens no program on a volume whose root that user cannot read.
+    // So the root does not take the descriptor of a system file.
+    let root_security = match options.root_security {
+        Some(s) if s < new_descriptors.len() => FIRST_ID + 2 + s as u32,
+        Some(s) => {
+            return Err(format!(
+                "the root names descriptor {s} of {}",
+                new_descriptors.len()
+            ))
+        }
+        None => {
+            descriptors.push(root_descriptor());
+            FIRST_ID + descriptors.len() as u32 - 1
+        }
+    };
     let sec = secure(&descriptors);
     let sds_run = clusters.take(clusters_for(sec.sds.len() as u64))?;
     writes.push((sds_run.lcn.unwrap() * CLUSTER, sec.sds.clone()));
@@ -887,7 +905,7 @@ pub fn format(
         times,
         parent: ROOT,
         attributes: system,
-        security: SD_READ_WRITE,
+        security: root_security,
         flags: FLAG_DIRECTORY,
         namespace: Namespace::Win32AndDos,
         extra_names: Vec::new(),
@@ -1029,6 +1047,7 @@ mod tests {
                 label: "BURNOUT".to_string(),
                 serial: 0x1122_3344_5566_7788,
                 time: 133_000_000_000_000_000,
+                root_security: None,
             },
             &[],
             &[],
@@ -1077,7 +1096,8 @@ mod tests {
                 sector_bytes: 2048,
                 label: String::new(),
                 serial: 0,
-                time: 0
+                time: 0,
+                root_security: None,
             },
             &[],
             &[]
@@ -1139,6 +1159,7 @@ mod tests {
                 label: String::new(),
                 serial: 0,
                 time: 0,
+                root_security: None,
             },
             &[],
             &[],
@@ -1186,6 +1207,7 @@ mod tests {
                 label: String::new(),
                 serial: 1,
                 time: 1,
+                root_security: None,
             },
             &list,
             &[vec![
@@ -1219,6 +1241,46 @@ mod tests {
     }
 
     #[test]
+    fn the_root_takes_the_descriptor_that_the_caller_names() {
+        let own = vec![7u8; 24];
+        let make = |root_security| {
+            format(
+                64 * 1024 * 1024,
+                0,
+                &NtfsOptions {
+                    sector_bytes: 512,
+                    label: String::new(),
+                    serial: 1,
+                    time: 1,
+                    root_security,
+                },
+                &[],
+                &[vec![9u8; 24], own.clone()],
+            )
+        };
+        let id = |f: &Formatted| {
+            let mut img = vec![0u8; 64 * 1024 * 1024];
+            for (at, b) in &f.writes {
+                img[*at as usize..*at as usize + b.len()].copy_from_slice(b);
+            }
+            // $STANDARD_INFORMATION is first, and its value starts 24 bytes in.
+            let r = record(&img, f, ROOT as usize);
+            u32::from_le_bytes(r[0x38 + 24 + 0x34..][..4].try_into().unwrap())
+        };
+        // 256 and 257 are for the system files.
+        assert_eq!(id(&make(Some(1)).unwrap()), 259);
+        // With no choice, the root has a descriptor after those of the files.
+        let f = make(None).unwrap();
+        assert_eq!(id(&f), 260);
+        let expected = root_descriptor();
+        assert!(f
+            .writes
+            .iter()
+            .any(|(_, b)| b.windows(expected.len()).any(|w| w == expected)));
+        assert!(make(Some(2)).unwrap_err().contains("descriptor 2 of 2"));
+    }
+
+    #[test]
     fn a_name_that_fits_dos_gets_both_namespaces_and_a_long_one_posix() {
         assert_eq!(namespace_for("BOOTMGR"), Namespace::Win32AndDos);
         assert_eq!(namespace_for("EMPTY.TXT"), Namespace::Win32AndDos);
@@ -1242,6 +1304,7 @@ mod tests {
                 label: String::new(),
                 serial: 1,
                 time: 1,
+                root_security: None,
             },
             &list,
             &[],
@@ -1296,6 +1359,7 @@ mod tests {
                 label: String::new(),
                 serial: 1,
                 time: 1,
+                root_security: None,
             },
             &list,
             &[],

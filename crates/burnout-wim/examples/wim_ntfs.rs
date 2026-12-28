@@ -192,6 +192,7 @@ fn run(iso: &str, edition: usize, image: &str, gib: u64) -> Result<(), String> {
             label: "WINDOWS".into(),
             serial: 0x5EED_0000_B0B0_0001,
             time: 134_070_000_000_000_000,
+            root_security: None,
         },
         &list,
         &tree.security,
