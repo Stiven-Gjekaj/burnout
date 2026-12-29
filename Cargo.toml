@@ -10,7 +10,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "3.4.1"
+version = "3.4.2"
 edition = "2021"
 rust-version = "1.77"
 license = "GPL-3.0-or-later"
@@ -20,10 +20,10 @@ authors = ["Stiven Gjekaj <stivenagostingjekaj@gmail.com>"]
 # The crates of this workspace, by path for a build and by version for
 # crates.io. A release sets each version here to the version above.
 [workspace.dependencies]
-burnout-core = { path = "crates/burnout-core", version = "3.4.1" }
-burnout-iso = { path = "crates/burnout-iso", version = "3.4.1" }
-burnout-layout = { path = "crates/burnout-layout", version = "3.4.1" }
-burnout-wim = { path = "crates/burnout-wim", version = "3.4.1" }
+burnout-core = { path = "crates/burnout-core", version = "3.4.2" }
+burnout-iso = { path = "crates/burnout-iso", version = "3.4.2" }
+burnout-layout = { path = "crates/burnout-layout", version = "3.4.2" }
+burnout-wim = { path = "crates/burnout-wim", version = "3.4.2" }
 
 [profile.release]
 strip = true
