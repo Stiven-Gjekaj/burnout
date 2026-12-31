@@ -39,7 +39,7 @@ cat <<EOF
     "description": "Writes a bootable USB drive, in a window",
     "homepage": "https://github.com/ZeroWarnings/burnout",
     "license": "GPL-3.0-or-later",
-    "depends": "zerowarnings/burnout",
+    "depends": "burnout",
     "notes": "Burnout asks Windows for the privilege through UAC when it writes.",
     "architecture": {
         "64bit": {
