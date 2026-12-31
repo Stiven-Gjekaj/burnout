@@ -4,8 +4,8 @@
 
 # Getting help
 
-Burnout is in the planning stage.
-There is no release to install yet, so most help today is about the plan.
+[README.md](README.md) says how to install the latest release and how to use
+it.
 
 ## Understand the project
 

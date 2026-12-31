@@ -6,8 +6,7 @@
 
 ## Supported versions
 
-Burnout is in the planning stage and has no release.
-When it has one, fixes go to the latest version on the default branch.
+Fixes go to the latest [release](https://github.com/ZeroWarnings/burnout/releases/latest).
 Older versions are not maintained.
 
 ## Reporting a vulnerability

@@ -33,7 +33,7 @@ _Two commands. The same two on Windows, on macOS, and on Linux._
 > `write` reads the image first. It copies a hybrid image to a drive, flushes
 > it, reads it back and compares a hash. It lays a Windows ISO out for Windows,
 > and reads each file back against its own hash.
-> Version 2.0.0 is out, and [Install](#install) says how to get it.
+> [Install](#install) says how to get the latest release.
 > [docs/roadmap.md](docs/roadmap.md) holds the measurements behind both
 > claims.
 > [docs/roadmap.md](docs/roadmap.md) says what comes next, and
