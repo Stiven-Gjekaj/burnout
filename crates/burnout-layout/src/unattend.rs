@@ -13,7 +13,7 @@
 //! Each option adds its entries, and nothing else goes in. The rest of Setup
 //! stays for the person to answer.
 //!
-//! [The spike]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/spike-layout.md
+//! [The spike]: https://github.com/ZeroWarnings/burnout/blob/main/docs/spike-layout.md
 
 use std::fmt::Write;
 

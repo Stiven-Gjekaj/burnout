@@ -18,7 +18,7 @@ USAGE="usage: winget-manifest.sh <version> <SHA256SUMS> <directory> [base-url]"
 VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
 OUT="${3:?$USAGE}"
-BASE="${4:-https://github.com/Stiven-Gjekaj/burnout/releases/download/v${VERSION}}"
+BASE="${4:-https://github.com/ZeroWarnings/burnout/releases/download/v${VERSION}}"
 
 ID="Stiven-Gjekaj.Burnout"
 SCHEMA="1.28.0"
@@ -78,9 +78,9 @@ PackageLocale: en-US
 Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: Burnout
-PackageUrl: https://github.com/Stiven-Gjekaj/burnout
+PackageUrl: https://github.com/ZeroWarnings/burnout
 License: GPL-3.0-or-later
-LicenseUrl: https://github.com/Stiven-Gjekaj/burnout/blob/main/LICENSE
+LicenseUrl: https://github.com/ZeroWarnings/burnout/blob/main/LICENSE
 ShortDescription: Writes a bootable USB drive from an ISO or a disk image
 Description: Burnout writes a Linux ISO byte for byte, and lays out a Windows ISO on FAT32 and exFAT. It checks what it wrote, and it refuses the disk that the system starts from. It writes a drive only from a shell that runs as Administrator.
 Tags:

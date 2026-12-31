@@ -18,7 +18,7 @@ USAGE="usage: winget-gui-manifest.sh <version> <SHA256SUMS> <directory> [base-ur
 VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
 OUT="${3:?$USAGE}"
-BASE="${4:-https://github.com/Stiven-Gjekaj/burnout/releases/download/v${VERSION}}"
+BASE="${4:-https://github.com/ZeroWarnings/burnout/releases/download/v${VERSION}}"
 
 ID="Stiven-Gjekaj.BurnoutGUI"
 SCHEMA="1.28.0"
@@ -80,9 +80,9 @@ PackageLocale: en-US
 Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: Burnout GUI
-PackageUrl: https://github.com/Stiven-Gjekaj/burnout
+PackageUrl: https://github.com/ZeroWarnings/burnout
 License: GPL-3.0-or-later
-LicenseUrl: https://github.com/Stiven-Gjekaj/burnout/blob/main/LICENSE
+LicenseUrl: https://github.com/ZeroWarnings/burnout/blob/main/LICENSE
 ShortDescription: Writes a bootable USB drive, in a window
 Description: The program with windows of Burnout. It lists the drives, shows what it will erase, and asks for the answer before it writes. It starts burnout through UAC to write, and it checks what it wrote.
 Tags:

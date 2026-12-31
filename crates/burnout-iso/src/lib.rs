@@ -7,7 +7,7 @@
 //! different way on each of three hosts. [The roadmap] records what the reader
 //! covers, and the reason for each decision.
 //!
-//! [The roadmap]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/roadmap.md
+//! [The roadmap]: https://github.com/ZeroWarnings/burnout/blob/main/docs/roadmap.md
 
 #![forbid(unsafe_code)]
 

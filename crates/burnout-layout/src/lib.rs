@@ -11,7 +11,7 @@
 //! This is the one crate of the project that depends on `fatfs`, so
 //! `burnout-core` keeps no dependency at all.
 //!
-//! [The milestones]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/milestones.md
+//! [The milestones]: https://github.com/ZeroWarnings/burnout/blob/main/docs/milestones.md
 
 pub mod bcd;
 mod boot;

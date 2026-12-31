@@ -5,7 +5,7 @@
 //! complete: only an example calls it yet, so the parts that no caller uses
 //! yet are allowed to be unused. Its interface is not stable.
 //!
-//! [the roadmap]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/roadmap.md
+//! [the roadmap]: https://github.com/ZeroWarnings/burnout/blob/main/docs/roadmap.md
 
 #![allow(dead_code)]
 

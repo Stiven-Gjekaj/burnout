@@ -4,7 +4,7 @@
 //! published in 2019. [The roadmap] records how the writer works, and the
 //! reason for each decision.
 //!
-//! [The roadmap]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/roadmap.md
+//! [The roadmap]: https://github.com/ZeroWarnings/burnout/blob/main/docs/roadmap.md
 
 mod boot;
 mod entries;

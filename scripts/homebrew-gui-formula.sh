@@ -17,7 +17,7 @@ set -euo pipefail
 USAGE="usage: homebrew-gui-formula.sh <version> <SHA256SUMS> [base-url]"
 VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
-BASE="${3:-https://github.com/Stiven-Gjekaj/burnout/releases/download/v${VERSION}}"
+BASE="${3:-https://github.com/ZeroWarnings/burnout/releases/download/v${VERSION}}"
 
 # The digest of one binary of the release, or a stop that names what is
 # missing. SHA256SUMS holds lines of "<digest>  <file name>".
@@ -42,12 +42,12 @@ cat <<EOF
 # from the SHA256SUMS of the release. Change the script, and not this file.
 class BurnoutGui < Formula
   desc "Writes a bootable USB drive, in a window"
-  homepage "https://github.com/Stiven-Gjekaj/burnout"
+  homepage "https://github.com/ZeroWarnings/burnout"
   license "GPL-3.0-or-later"
 
   # The program starts burnout to write, and refuses a burnout of another
   # version. The two formulas of one tap change together.
-  depends_on "stiven-gjekaj/tap/burnout"
+  depends_on "zerowarnings/tap/burnout"
 
   on_macos do
     on_arm do

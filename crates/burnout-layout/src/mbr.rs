@@ -4,7 +4,7 @@
 //! `diskutil` adds on macOS never appears, and the table is the same on
 //! three hosts. [The milestones] record why it is MBR and not GPT.
 //!
-//! [The milestones]: https://github.com/Stiven-Gjekaj/burnout/blob/main/docs/milestones.md
+//! [The milestones]: https://github.com/ZeroWarnings/burnout/blob/main/docs/milestones.md
 
 use std::io::SeekFrom;
 

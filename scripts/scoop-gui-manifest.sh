@@ -15,7 +15,7 @@ set -euo pipefail
 USAGE="usage: scoop-gui-manifest.sh <version> <SHA256SUMS> [base-url]"
 VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
-BASE="${3:-https://github.com/Stiven-Gjekaj/burnout/releases/download/v${VERSION}}"
+BASE="${3:-https://github.com/ZeroWarnings/burnout/releases/download/v${VERSION}}"
 
 digest() {
     local file="burnout-gui-${VERSION}-$1"
@@ -31,15 +31,15 @@ digest() {
 X64="$(digest x86_64-pc-windows-msvc.exe)"
 ARM64="$(digest aarch64-pc-windows-msvc.exe)"
 
-LATER='https://github.com/Stiven-Gjekaj/burnout/releases/download/v$version/burnout-gui-$version'
+LATER='https://github.com/ZeroWarnings/burnout/releases/download/v$version/burnout-gui-$version'
 
 cat <<EOF
 {
     "version": "${VERSION}",
     "description": "Writes a bootable USB drive, in a window",
-    "homepage": "https://github.com/Stiven-Gjekaj/burnout",
+    "homepage": "https://github.com/ZeroWarnings/burnout",
     "license": "GPL-3.0-or-later",
-    "depends": "stiven-gjekaj/burnout",
+    "depends": "zerowarnings/burnout",
     "notes": "Burnout asks Windows for the privilege through UAC when it writes.",
     "architecture": {
         "64bit": {

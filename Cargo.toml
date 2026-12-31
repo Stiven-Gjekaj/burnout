@@ -14,7 +14,7 @@ version = "3.4.2"
 edition = "2021"
 rust-version = "1.77"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/Stiven-Gjekaj/burnout"
+repository = "https://github.com/ZeroWarnings/burnout"
 authors = ["Stiven Gjekaj <stivenagostingjekaj@gmail.com>"]
 
 # The crates of this workspace, by path for a build and by version for

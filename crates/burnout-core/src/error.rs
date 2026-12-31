@@ -803,7 +803,7 @@ mod tests {
         assert_eq!(
             e.to_string(),
             "sysfs size gave no answer that Burnout can use: \"abc\" is not a count of sectors. \
-             Report this message at https://github.com/Stiven-Gjekaj/burnout/issues"
+             Report this message at https://github.com/ZeroWarnings/burnout/issues"
         );
     }
 

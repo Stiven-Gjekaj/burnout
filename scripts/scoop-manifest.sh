@@ -16,7 +16,7 @@ set -euo pipefail
 USAGE="usage: scoop-manifest.sh <version> <SHA256SUMS> [base-url]"
 VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
-BASE="${3:-https://github.com/Stiven-Gjekaj/burnout/releases/download/v${VERSION}}"
+BASE="${3:-https://github.com/ZeroWarnings/burnout/releases/download/v${VERSION}}"
 
 # The digest of one binary of the release, or a stop that names what is
 # missing. SHA256SUMS holds lines of "<digest>  <file name>".
@@ -36,13 +36,13 @@ ARM64="$(digest aarch64-pc-windows-msvc.exe)"
 
 # The address of a later release, for the autoupdate of Scoop. Scoop puts the
 # version where $version stands, and it hashes the file itself.
-LATER='https://github.com/Stiven-Gjekaj/burnout/releases/download/v$version/burnout-$version'
+LATER='https://github.com/ZeroWarnings/burnout/releases/download/v$version/burnout-$version'
 
 cat <<EOF
 {
     "version": "${VERSION}",
     "description": "Writes a bootable USB drive from an ISO or a disk image",
-    "homepage": "https://github.com/Stiven-Gjekaj/burnout",
+    "homepage": "https://github.com/ZeroWarnings/burnout",
     "license": "GPL-3.0-or-later",
     "notes": "Burnout writes a drive only from a shell that runs as Administrator.",
     "architecture": {
