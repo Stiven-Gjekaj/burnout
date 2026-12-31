@@ -47,7 +47,7 @@ Every item has to be true, and not only probably true.
    crates.io can be yanked, and never deleted. `burnout-gui` does not go to
    crates.io.
 7. Write the Homebrew formula from the `SHA256SUMS` of the release, and commit
-   it to the tap, [Stiven-Gjekaj/homebrew-tap](https://github.com/Stiven-Gjekaj/homebrew-tap).
+   it to the tap, [ZeroWarnings/homebrew-tap](https://github.com/ZeroWarnings/homebrew-tap).
    A person writes that commit. No bot pushes to the tap.
 
        gh release download v0.1.0 --pattern SHA256SUMS --dir release
@@ -58,7 +58,7 @@ Every item has to be true, and not only probably true.
    another version, so the tap never holds one without the other. Then check
    them the way a user installs them:
 
-       brew install stiven-gjekaj/tap/burnout-gui
+       brew install zerowarnings/tap/burnout-gui
        burnout --version
        burnout-gui --version
 
@@ -66,7 +66,7 @@ Since version 1.0.0, two more channels take each release, and
 [the roadmap](roadmap.md) says why they waited until then.
 
 8. Write the Scoop manifest into the bucket,
-   [Stiven-Gjekaj/scoop-bucket](https://github.com/Stiven-Gjekaj/scoop-bucket),
+   [ZeroWarnings/scoop-bucket](https://github.com/ZeroWarnings/scoop-bucket),
    and commit it there. A person writes that commit. No bot pushes to the
    bucket.
 
@@ -154,7 +154,7 @@ The checksum says that the file arrived whole:
 The attestation says that this file came out of this repository, from the
 commit that the tag names, through the release workflow:
 
-    gh attestation verify burnout-0.1.0-aarch64-apple-darwin --repo Stiven-Gjekaj/burnout
+    gh attestation verify burnout-0.1.0-aarch64-apple-darwin --repo ZeroWarnings/burnout
 
 The attestation is the stronger claim, and it is the reason this project has
 no code signing certificate. [The roadmap](roadmap.md) records that decision.

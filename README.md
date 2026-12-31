@@ -6,13 +6,13 @@
 
 _Two commands. The same two on Windows, on macOS, and on Linux._
 
-[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/burnout/total?style=for-the-badge&label=downloads&labelColor=0c0706&color=fbbf24&logo=github&logoColor=fbbf24)](https://github.com/Stiven-Gjekaj/burnout/releases)
+[![Downloads](https://img.shields.io/github/downloads/ZeroWarnings/burnout/total?style=for-the-badge&label=downloads&labelColor=0c0706&color=fbbf24&logo=github&logoColor=fbbf24)](https://github.com/ZeroWarnings/burnout/releases)
 ![Rust](https://img.shields.io/badge/rust-dc2626?style=for-the-badge&logo=rust&logoColor=0c0706)
 ![Windows](https://img.shields.io/badge/windows-f97316?style=for-the-badge&logo=windows&logoColor=0c0706)
 ![macOS](https://img.shields.io/badge/macos-fbbf24?style=for-the-badge&logo=apple&logoColor=0c0706)
 ![Linux](https://img.shields.io/badge/linux-facc15?style=for-the-badge&logo=linux&logoColor=0c0706)
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-fde68a?style=for-the-badge&logoColor=0c0706)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/burnout?style=for-the-badge&label=release&labelColor=fef3c7&color=fef3c7)](https://github.com/Stiven-Gjekaj/burnout/releases/latest)
+[![Release](https://img.shields.io/github/v/release/ZeroWarnings/burnout?style=for-the-badge&label=release&labelColor=fef3c7&color=fef3c7)](https://github.com/ZeroWarnings/burnout/releases/latest)
 
 <p align="center">
   <a href="#overview"><b>Overview</b></a> |
@@ -95,14 +95,14 @@ image decides the rest.
 On macOS or on Linux, with Homebrew:
 
 ```bash
-brew install stiven-gjekaj/tap/burnout
+brew install zerowarnings/tap/burnout
 ```
 
 On Windows, with Scoop:
 
 ```powershell
-scoop bucket add stiven-gjekaj https://github.com/Stiven-Gjekaj/scoop-bucket
-scoop install stiven-gjekaj/burnout
+scoop bucket add zerowarnings https://github.com/ZeroWarnings/scoop-bucket
+scoop install zerowarnings/burnout
 ```
 
 On Windows, with winget:
@@ -118,17 +118,17 @@ cargo install burnout
 ```
 
 Or download the binary for your host from the
-[latest release](https://github.com/Stiven-Gjekaj/burnout/releases/latest).
+[latest release](https://github.com/ZeroWarnings/burnout/releases/latest).
 
 The program with windows, `burnout-gui`, is a package of its own, and it
 installs `burnout` with it:
 
 ```bash
-brew install stiven-gjekaj/tap/burnout-gui
+brew install zerowarnings/tap/burnout-gui
 ```
 
 ```powershell
-scoop install stiven-gjekaj/burnout-gui
+scoop install zerowarnings/burnout-gui
 winget install Stiven-Gjekaj.BurnoutGUI
 ```
 [docs/releasing.md](docs/releasing.md) says how to check it against
