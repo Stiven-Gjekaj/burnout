@@ -6,6 +6,7 @@
 
 _Two commands. The same two on Windows, on macOS, and on Linux._
 
+[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/burnout/total?style=for-the-badge&label=downloads&labelColor=0c0706&color=fbbf24&logo=github&logoColor=fbbf24)](https://github.com/Stiven-Gjekaj/burnout/releases)
 ![Rust](https://img.shields.io/badge/rust-dc2626?style=for-the-badge&logo=rust&logoColor=0c0706)
 ![Windows](https://img.shields.io/badge/windows-f97316?style=for-the-badge&logo=windows&logoColor=0c0706)
 ![macOS](https://img.shields.io/badge/macos-fbbf24?style=for-the-badge&logo=apple&logoColor=0c0706)
