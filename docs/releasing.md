@@ -154,7 +154,12 @@ The checksum says that the file arrived whole:
 The attestation says that this file came out of this repository, from the
 commit that the tag names, through the release workflow:
 
-    gh attestation verify burnout-0.1.0-aarch64-apple-darwin --repo ZeroWarnings/burnout
+    gh attestation verify burnout-<version>-aarch64-apple-darwin --repo ZeroWarnings/burnout
+
+The releases up to 3.4.2 are from before the move of the repository to
+ZeroWarnings, and their attestation names the old owner:
+
+    gh attestation verify burnout-3.4.2-aarch64-apple-darwin --owner Stiven-Gjekaj --signer-repo Stiven-Gjekaj/burnout
 
 The attestation is the stronger claim, and it is the reason this project has
 no code signing certificate. [The roadmap](roadmap.md) records that decision.
