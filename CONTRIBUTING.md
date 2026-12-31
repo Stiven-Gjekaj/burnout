@@ -4,6 +4,9 @@
 
 # Contributing to Burnout
 
+Read the [rules of the ZeroWarnings organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md) first.
+They apply to this repository too.
+
 Thanks for your interest in Burnout, a command line tool that writes a bootable
 drive on Windows, on macOS, and on Linux.
 Contributions of all kinds are welcome: bug reports, documentation fixes, new
